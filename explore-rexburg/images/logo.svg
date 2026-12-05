@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Explore Rexburg logo</title>
+  <circle cx="50" cy="50" r="44" fill="#2F5D50"/>
+  <circle cx="64" cy="34" r="9" fill="#E07A3F"/>
+  <path d="M14 72 L38 40 L50 54 L62 38 L86 72 Z" fill="#F4EBD9"/>
+  <path d="M38 40 L44 48 L40 50 L34 46 Z M62 38 L68 46 L62 48 L57 45 Z" fill="#8EC5E8"/>
+  <text x="108" y="48" font-family="Lato, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#2F5D50">Explore</text>
+  <text x="108" y="84" font-family="Lato, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#E07A3F">Rexburg</text>
+</svg>

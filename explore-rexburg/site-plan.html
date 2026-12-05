@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Site plan for Explore Rexburg, a WDD 131 personal site project by Anand Francis.">
+  <meta name="author" content="Anand Francis">
+  <title>Explore Rexburg | Site Plan</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site-plan.css">
+</head>
+<body>
+  <header>
+    <h1>Explore Rexburg Project Plan</h1>
+    <h2>Anand Francis</h2>
+    <h2>WDD 131</h2>
+  </header>
+
+  <main>
+    <section aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+
+      <h3>Purpose</h3>
+      <p>Explore Rexburg is a guide to food, outdoor adventures, and fun activities in and around Rexburg, Idaho. The site helps visitors find a place that fits their mood, budget, and season. Each place has a photo, a short description, and practical details.</p>
+
+      <h3>Audience</h3>
+      <p>The main audience is BYU-Idaho students, especially new and international students. Many of them do not know the area yet. The secondary audience is visiting families and Yellowstone travelers who pass through Rexburg. Most users will visit on a phone, so the design is mobile first.</p>
+
+      <h3>Content scope</h3>
+      <p>Each category will hold about 10 places. That is enough to test filtering, sorting, and search without spending the project on content. I can add more places after the features work.</p>
+
+      <h3>Dynamic elements</h3>
+      <p>JavaScript will add these core dynamic features:</p>
+      <ul>
+        <li><strong>Data-driven cards:</strong> All places live in one JavaScript array of objects. A template-literal function builds each card and inserts it into the page.</li>
+        <li><strong>Filtering:</strong> Dropdowns filter places by type, price, hike difficulty, or season. The page re-renders after each change.</li>
+        <li><strong>Distance (radius) filter:</strong> A range slider shows only places within a chosen number of miles from the BYU-Idaho campus. Each place stores its distance in miles.</li>
+        <li><strong>Search:</strong> A text box shows only places whose name or tags match the typed words.</li>
+        <li><strong>Sorting:</strong> A dropdown sorts the cards by name or by distance.</li>
+        <li><strong>Results count:</strong> A live message reports how many places match, such as “6 places shown.”</li>
+        <li><strong>“Surprise me!” button:</strong> The home page picks one random place and shows it in a featured card.</li>
+        <li><strong>Detail modal:</strong> A “View details” button opens a dialog with a larger photo and more information. Esc or the close button closes it.</li>
+        <li><strong>Responsive menu:</strong> A hamburger button opens and closes the navigation on small screens.</li>
+        <li><strong>Suggestion form:</strong> The About page has a form with HTML validation. JavaScript shows a thank-you message with the submitted place name.</li>
+        <li><strong>Footer dates:</strong> JavaScript inserts the current year and the last-modified date.</li>
+      </ul>
+
+      <p>Stretch goals, using local storage:</p>
+      <ul>
+        <li><strong>Favorites:</strong> A heart button on each card saves the place to a favorites list. The list survives a page refresh. A “Show favorites only” toggle filters to saved places.</li>
+        <li><strong>Saved suggestions:</strong> Places submitted through the suggestion form are stored and shown in a “Community picks” section.</li>
+        <li><strong>“Use my location”:</strong> The browser’s Geolocation API measures distance from the user instead of from campus. If the user declines, the campus distance stays in use.</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="accessibility">
+      <h2 id="accessibility">Accessibility</h2>
+      <p>The site will target <strong>WCAG 2.2 Level AA</strong> conformance. Specific practices:</p>
+      <ul>
+        <li>Semantic landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>) and one <code>h1</code> per page.</li>
+        <li>Descriptive alt text on every image.</li>
+        <li>Text contrast of at least 4.5:1 for all color pairs in the palette.</li>
+        <li>A visible green focus ring on every link, button, and form control.</li>
+        <li>Buttons and controls at least 24 × 24 CSS pixels (WCAG 2.2, 2.5.8 Target Size).</li>
+        <li>Focused elements never hidden behind the header (WCAG 2.2, 2.4.11 Focus Not Obscured).</li>
+        <li>Labels on every filter and form field. The results count uses <code>aria-live="polite"</code>.</li>
+        <li>The modal traps focus, closes with Esc, and returns focus to the button that opened it.</li>
+        <li>Status messages use text and an icon, not color alone.</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="branding">
+      <h2 id="branding">Branding</h2>
+      <h3>Website Logo</h3>
+      <img class="logo" src="images/logo.svg" alt="Explore Rexburg logo: a mountain and sun inside a green circle" width="360" height="100">
+
+      <h3>Favicon</h3>
+      <img class="favicon" src="images/favicon.svg" alt="Explore Rexburg favicon: a mountain and sun" width="64" height="64">
+
+      <h3>Hero Image</h3>
+      <img class="hero" src="images/hero.svg" alt="Illustration of mountains at sunset above a small valley town" width="1200" height="400">
+      <p>The final site will replace this illustration with my own photos of Rexburg and nearby trails. Every image will be compressed to WebP and use lazy loading.</p>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="style-guide">
+      <h2 id="style-guide">Style Guide</h2>
+
+      <h3>Color Palette</h3>
+      <p>The colors come from the Tetons at sunset: forest green, sunset orange, sky blue, and sand.</p>
+      <table class="colors">
+        <thead>
+          <tr>
+            <th scope="col">Primary</th>
+            <th scope="col">Secondary</th>
+            <th scope="col">Accent 1</th>
+            <th scope="col">Accent 2</th>
+            <th scope="col">Text</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="primary">#2F5D50</td>
+            <td class="secondary">#E07A3F</td>
+            <td class="accent1">#8EC5E8</td>
+            <td class="accent2">#F4EBD9</td>
+            <td class="text-color">#1E2A2F</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Semantic colors give meaning to messages and tags:</p>
+      <table class="colors">
+        <thead>
+          <tr>
+            <th scope="col">Success</th>
+            <th scope="col">Warning</th>
+            <th scope="col">Error</th>
+            <th scope="col">Info</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="success">#2E7D32<br><small>Form sent, “Easy” hike</small></td>
+            <td class="warning">#F2C14E<br><small>Seasonal closure</small></td>
+            <td class="error">#B3261E<br><small>Form errors, “Hard” hike</small></td>
+            <td class="info">#1F5F8B<br><small>Tips, “Moderate” hike</small></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Every text pair meets the WCAG AA 4.5:1 ratio. White text sits on green, red, blue, and the dark text color. Dark text sits on orange, yellow, sky blue, and sand. Orange and yellow are only backgrounds, never focus rings or icons, because they fall below 3:1 against white.</p>
+
+      <h3>Typography</h3>
+      <ul>
+        <li><span class="font-heading">Headings: Atkinson Hyperlegible Next, ExtraBold (800)</span></li>
+        <li><span class="font-body">Body text: Atkinson Hyperlegible Next, Regular (400) and Bold (700)</span></li>
+      </ul>
+      <p>The Braille Institute designed this typeface for readers with low vision. It keeps similar letters, such as I, l, and 1, easy to tell apart. One family also keeps the page fast.</p>
+
+      <h3>Site Map</h3>
+      <div class="sitemap">
+        <div class="home">Home (index.html)</div>
+        <div class="page">Food (food.html)</div>
+        <div class="page">Outdoors (outdoors.html)</div>
+        <div class="page">Things to Do (activities.html)</div>
+        <div class="page">About (about.html)</div>
+      </div>
+      <p>All five pages share one header, navigation, and footer. The three category pages share one script and one data file.</p>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="pseudocode">
+      <h2 id="pseudocode">Pseudocode for your project</h2>
+
+      <h3>1. Place data (places.js)</h3>
+      <ol>
+        <li>Create an array called places.</li>
+        <li>Give each place an object with an id, name, category, type, price or difficulty, season list, miles from campus, image, alt text, and description.</li>
+        <li>Start with about 10 places per category.</li>
+        <li>Export the array so every page script can use it.</li>
+      </ol>
+
+      <h3>2. Build the cards</h3>
+      <ol>
+        <li>Write a function that receives one place object.</li>
+        <li>Return a card as a template literal with the image, name, tags, and a “View details” button.</li>
+        <li>Write a render function that receives a list of places.</li>
+        <li>Clear the card container.</li>
+        <li>Map each place to card HTML, join the results, and insert them into the container.</li>
+        <li>Update the results count text with the list length.</li>
+        <li>If the list is empty, show “No places match your filters.”</li>
+      </ol>
+
+      <h3>3. Show the right category</h3>
+      <ol>
+        <li>Read the category from the page, such as a data attribute on the body.</li>
+        <li>Filter the places array to only that category.</li>
+        <li>Render that list when the page loads.</li>
+      </ol>
+
+      <h3>4. Filter, search, and sort</h3>
+      <ol>
+        <li>Listen for a change event on each dropdown and an input event on the search box.</li>
+        <li>When one fires, start with the category list.</li>
+        <li>If a type or season is chosen, keep only matching places.</li>
+        <li>Read the radius slider value. Keep places whose miles from campus are less than or equal to that value.</li>
+        <li>Show the slider value next to it, such as “Within 25 miles.”</li>
+        <li>If search text exists, change it to lowercase. Keep places whose name or tags include that text.</li>
+        <li>If sort is “Name A–Z,” sort by name. If sort is “Closest,” sort by miles from campus.</li>
+        <li>Render the final list.</li>
+      </ol>
+
+      <h3>5. “Surprise me!” on the home page</h3>
+      <ol>
+        <li>Listen for a click on the Surprise me button.</li>
+        <li>Pick a random index from 0 to places.length minus 1.</li>
+        <li>Build a featured card for that place.</li>
+        <li>Show it in the random pick section.</li>
+      </ol>
+
+      <h3>6. Detail modal</h3>
+      <ol>
+        <li>Listen for clicks on the card container.</li>
+        <li>If the click came from a “View details” button, find the place by its name.</li>
+        <li>Fill the dialog with the large image, description, and details.</li>
+        <li>Open the dialog with showModal so focus moves into it.</li>
+        <li>Close the dialog when the user clicks the close button or presses Esc.</li>
+        <li>Return focus to the button that opened it.</li>
+      </ol>
+
+      <h3>7. Hamburger menu</h3>
+      <ol>
+        <li>Listen for a click on the menu button.</li>
+        <li>Toggle an “open” class on the navigation.</li>
+        <li>Set aria-expanded on the button to true or false.</li>
+        <li>Change the button icon between ☰ and ✕.</li>
+      </ol>
+
+      <h3>8. Suggestion form (About page)</h3>
+      <ol>
+        <li>Use required fields, an email type, and a minimum length for the description.</li>
+        <li>Listen for the submit event.</li>
+        <li>If the browser reports the form as valid, stop the default submit.</li>
+        <li>Show “Thanks! We will review [place name].”</li>
+        <li>Reset the form.</li>
+      </ol>
+
+      <h3>9. Footer</h3>
+      <ol>
+        <li>Get the current year with a new Date.</li>
+        <li>Put the year in the copyright span.</li>
+        <li>Put document.lastModified in the last-modified span.</li>
+      </ol>
+
+      <h3>10. Stretch: favorites with local storage</h3>
+      <ol>
+        <li>When the page loads, read the “favorites” key from local storage.</li>
+        <li>If the key is missing, start with an empty list. Otherwise, parse the saved JSON into a list of place ids.</li>
+        <li>When building each card, fill the heart if its id is in the favorites list.</li>
+        <li>When the user clicks a heart, add or remove that id from the list.</li>
+        <li>Save the list back to local storage as JSON.</li>
+        <li>Update the heart’s aria-pressed value and the card’s look.</li>
+        <li>If “Show favorites only” is on, keep only places whose ids are in the list.</li>
+      </ol>
+
+      <h3>11. Stretch: saved suggestions with local storage</h3>
+      <ol>
+        <li>When the About page loads, check local storage for a “suggestions” key.</li>
+        <li>If the key is missing, create it with an empty list.</li>
+        <li>After a valid form submit, build a place object from the form values.</li>
+        <li>Add it to the list and save the list to local storage.</li>
+        <li>Render the list in the “Community picks” section.</li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="wireframes">
+      <h2 id="wireframes">Wireframes</h2>
+      <p>These are low-fidelity wireframes made with <a href="https://wireframe.cc/">wireframe.cc</a>. Each layout has a mobile and a desktop wireframe. Each image links to its live wireframe. The three category pages (Food, Outdoors, Things to Do) share one layout. The About page uses the same header and footer with a text section and the suggestion form.</p>
+
+      <h3>Landing page</h3>
+      <p>The hero and the Surprise me button appear first. Category cards stack in one column on mobile and sit in three columns on desktop.</p>
+      <div class="wireframe-pair">
+        <figure>
+          <a href="https://wireframe.cc/CntAWT"><img src="images/wireframe-home-mobile.png" alt="Home page mobile wireframe: logo and hamburger menu, hero image, headline, Surprise me button, three stacked category cards, random pick card, footer" width="363" height="992" loading="lazy"></a>
+          <figcaption>Home – mobile (<a href="https://wireframe.cc/CntAWT">open in wireframe.cc</a>)</figcaption>
+        </figure>
+        <figure>
+          <a href="https://wireframe.cc/5WecSi"><img src="images/wireframe-home-desktop.png" alt="Home page desktop wireframe: logo and full navigation, wide hero image, headline, Surprise me button, random pick card, three category cards in a row, footer" width="1046" height="851" loading="lazy"></a>
+          <figcaption>Home – desktop (<a href="https://wireframe.cc/5WecSi">open in wireframe.cc</a>)</figcaption>
+        </figure>
+      </div>
+
+      <h3>Category pages (Food, Outdoors, Things to Do)</h3>
+      <p>The filter bar sits above the cards. It holds the type, season, and distance filters, the sort menu, search, and the favorites toggle. Cards show one per row on mobile and four per row on desktop. “View details” opens a modal dialog.</p>
+      <div class="wireframe-pair">
+        <figure>
+          <a href="https://wireframe.cc/Djf5ID"><img src="images/wireframe-category-mobile.png" alt="Category page mobile wireframe: header with hamburger, banner, page title, stacked filter controls, single-column place cards, footer" width="363" height="794" loading="lazy"></a>
+          <figcaption>Category – mobile (<a href="https://wireframe.cc/Djf5ID">open in wireframe.cc</a>)</figcaption>
+        </figure>
+        <figure>
+          <a href="https://wireframe.cc/7LUonz"><img src="images/wireframe-category-desktop.png" alt="Category page desktop wireframe: header, banner, page title, one-row filter bar with results count, four-column grid of place cards, modal note, footer" width="1046" height="700" loading="lazy"></a>
+          <figcaption>Category – desktop (<a href="https://wireframe.cc/7LUonz">open in wireframe.cc</a>)</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Anand Francis · WDD 131 · BYU-Idaho</p>
+  </footer>
+</body>
+</html>
