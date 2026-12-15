@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Museums, campus spots, and fun activities in and near Rexburg, Idaho.">
+  <meta name="author" content="Anand Francis">
+  <title>Things to Do | Explore Rexburg</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body data-category="activities">
+  <header>
+    <a href="index.html" class="logo-link"><img src="images/logo.svg" alt="Explore Rexburg home" width="180" height="50"></a>
+    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="food.html">Food</a>
+      <a href="outdoors.html">Outdoors</a>
+      <a href="activities.html" aria-current="page">Things to Do</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="banner">
+      <h1>Things to Do</h1>
+      <p>Museums, campus spots, and day trips.</p>
+    </div>
+
+    <form class="filters" role="search" onsubmit="return false;">
+      <label>Type
+        <select id="typeFilter">
+          <option value="all">All</option>
+        </select>
+      </label>
+      <label>Level / price <select id="levelFilter"><option value="all">All</option></select></label> <label>Season <select id="seasonFilter"><option value="all">All</option></select></label> <label>Sort
+        <select id="sortBy">
+          <option value="none">Default</option>
+          <option value="az">Name A–Z</option>
+          <option value="za">Name Z–A</option>
+        </select>
+      </label>
+      <label>Search
+        <input type="search" id="search" placeholder="e.g. museum">
+      </label>
+      <label><span>Within <span id="distanceValue">150</span> miles from BYU-Idaho campus (approx.)</span> <input type="range" id="distance" min="0" max="150" step="5" value="150"></label> <label class="favorite-filter"><input type="checkbox" id="favoritesOnly"> Favorites only (saved in this browser)</label>
+    </form>
+
+    <p id="resultCount" aria-live="polite"></p>
+    <section id="cards" class="card-grid" aria-label="Places"></section>
+
+    <dialog id="placeModal" aria-label="Place details"></dialog>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Anand Francis · WDD 131 · BYU-Idaho</p>
+  </footer>
+
+  
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

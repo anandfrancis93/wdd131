@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About the Explore Rexburg student guide, and a form to suggest a new place.">
+  <meta name="author" content="Anand Francis">
+  <title>About | Explore Rexburg</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-link"><img src="images/logo.svg" alt="Explore Rexburg home" width="180" height="50"></a>
+    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="food.html">Food</a>
+      <a href="outdoors.html">Outdoors</a>
+      <a href="activities.html">Things to Do</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </header>
+
+  <main class="about">
+    <h1>About Explore Rexburg</h1>
+    <p>I built this site for my WDD 131 class at BYU-Idaho. It helps new students find good food, outdoor trips, and fun things to do around Rexburg.</p>
+    <p>Know a place you want to remember? Save it with the form below.</p>
+
+    <h2>Suggest a place</h2>
+    <form id="suggestForm">
+      <label for="placeName">Place name</label>
+      <input type="text" id="placeName" name="placeName" required>
+
+      <label for="placeCategory">Category</label>
+      <select id="placeCategory" name="placeCategory" required>
+        <option value="">Choose one</option>
+        <option value="food">Food</option>
+        <option value="outdoors">Outdoors</option>
+        <option value="activities">Things to Do</option>
+      </select>
+
+      <p>Suggestions are saved only in this browser and are not sent.</p>
+      <label for="why">Why should people go?</label>
+      <textarea id="why" name="why" rows="4" minlength="10" required></textarea>
+
+      <button type="submit">Save suggestion</button>
+    </form>
+    <p id="formMessage" aria-live="polite"></p>
+
+    <h2>Your saved suggestions</h2>
+    <ul id="communityPicks"></ul>
+    <h2>Sources and visitor information</h2>
+    <p><a href="https://rexburgchamber.org/dining-in-rexburg/">Rexburg Chamber dining directory</a></p>
+    <p><a href="https://www.rexburg.org/o/parksrecreation/page/nature-park/">City of Rexburg Nature Park</a></p>
+    <p><a href="https://www.rexburg.org/o/parksrecreation/page/porter-park">City of Rexburg Porter Park</a></p>
+    <p><a href="https://thingstodoinrexburg.com/things-to-do-near-rexburg/webster-dam-hike/">Webster Dam hike information</a></p>
+    <p><a href="https://www.blm.gov/visit/north-menan-butte-trail">BLM North Menan Butte Trail</a></p>
+    <p><a href="https://www.byui.edu/agriculture-and-food-science/plant-sciences/our-orchard">BYU-Idaho Orchard</a></p>
+    <h2>Photo credits</h2>
+    <p>North Menan Butte: National Park Service, public domain. <a href="https://commons.wikimedia.org/wiki/File:North_Menan_Butte_Idaho.jpg">Source</a></p>
+    <p>St. Anthony Sand Dunes: mypubliclands, <a href="https://commons.wikimedia.org/wiki/File:-mypubliclandsroadtrip_2016-_Extreme_Public_Lands,_St_Anthony_Sand_Dunes_(27906623902).jpg">Source</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; resized.</p>
+    <p>Yellowstone (Old Faithful): NPS / Jacob W. Frank, public domain. <a href="https://commons.wikimedia.org/wiki/File:Morning_Old_Faithful_eruption_(52324547347).jpg">Source</a></p>
+    <p>Illustrative donuts photo by Ray Suarez on <a href="https://www.pexels.com/photo/colorful-sprinkled-donuts-on-white-background-34565248/">Pexels</a>.</p>
+    <p>Teton Dam failure: U.S. Bureau of Reclamation, public domain. <a href="https://commons.wikimedia.org/wiki/File:Teton_Dam_failure.jpg">Source</a></p>
+    <p>Hyrum Manwaring Center: Ben P L, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Resized. <a href="https://commons.wikimedia.org/wiki/File:Hyrum_Manwaring_Center_(24736629468).jpg">Source</a></p>
+    <p>Lava Hot Springs: fishermansdaughter, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Resized. <a href="https://commons.wikimedia.org/wiki/File:Lava_hot_springs,_idaho_(2452280074).jpg">Source</a></p>
+    <p>Idaho Falls Zoo entrance: Idahomiller, <a href="https://commons.wikimedia.org/wiki/File:Tautphaus_Park_Zoo.jpg">Source</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+    <p>Beaver Dick Leigh portrait: unknown author, public domain in the U.S. <a href="https://commons.wikimedia.org/wiki/File:Beaver_Dick.jpg">Source</a>.</p>
+    <p>Illustrative cookies photo by Oleg Bersenev on <a href="https://www.pexels.com/photo/delicious-homemade-chocolate-chip-cookies-38498288/">Pexels</a>.</p>
+    <p>Teton River in Driggs: Waldemarpaetz / Troutster.com, <a href="https://commons.wikimedia.org/wiki/File:Teton_river_in_South_East_Idaho.JPG">Source</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+    <p>Illustrative park photo: Simon Neilz Reid, <a href="https://www.pexels.com/photo/sport-complex-seen-from-above-17368514/">Pexels</a>. Resized.</p>
+    <p>Illustrative ice cream photo: Nick Mayer, <a href="https://www.pexels.com/photo/close-up-photo-of-a-person-s-hand-holding-a-delicious-ice-cream-7761650/">Pexels</a>. Resized.</p>
+    <p>Illustrative water-play photo: Oswald Yaw El-Saboath, <a href="https://www.pexels.com/photo/swimming-pool-under-the-blue-sky-9310033/">Pexels</a>.</p>
+    <p>Illustrative carousel photo: Hoan le ngoc, <a href="https://www.pexels.com/photo/decorated-horse-on-carousel-18206830/">Pexels</a>.</p>
+    <p>Illustrative apple orchard photo: Mark Stebnicki, <a href="https://www.pexels.com/photo/lush-apple-orchard-with-mountain-background-33790937/">Pexels</a>.</p>
+    <p>Illustrative auditorium photo: Liz Henderson, <a href="https://www.pexels.com/photo/the-auditorium-of-a-large-theatre-with-many-seats-28113394/">Pexels</a>.</p>
+    <p>Illustrative barbecue photo: Dave Garcia, <a href="https://www.pexels.com/photo/close-up-of-barbecue-plate-with-rice-and-corn-38788369/">Pexels</a>.</p>
+    <p>Illustrative Indian food photo: Milton Das, <a href="https://www.pexels.com/photo/assorted-indian-cuisine-with-pizza-slice-35123985/">Pexels</a>.</p>
+    <p>Illustrative disc golf photo: princess, <a href="https://www.pexels.com/photo/disc-golf-basket-on-grass-field-outdoors-41311454/">Pexels</a>.</p>
+    <p>Illustrative skatepark photo: Maarten Ceulemans, <a href="https://www.pexels.com/photo/skatepark-ramp-in-green-surroundings-38410950/">Pexels</a>.</p>
+    <p>Illustrative soda photo: Ron Lach, <a href="https://www.pexels.com/photo/a-cola-on-a-drinking-glass-with-ice-cubes-8879626/">Pexels</a>.</p>
+    <p>Illustrative rice bowl photo: Julia K., <a href="https://www.pexels.com/photo/healthy-poke-bowl-with-rice-and-vegetables-32981296/">Pexels</a>.</p>
+    <p>Illustrative waterfall photo: Ayşegül Aytören, <a href="https://www.pexels.com/photo/serene-river-waterfall-flowing-over-rocks-40769639/">Pexels</a>.</p>
+    <p>Rexburg downtown: Ken Lund, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Cropped for display. <a href="https://commons.wikimedia.org/wiki/File:Rexburg,_Idaho_(1165480068).jpg">Source</a>.</p>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Anand Francis · WDD 131 · BYU-Idaho</p>
+  </footer>
+
+  
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

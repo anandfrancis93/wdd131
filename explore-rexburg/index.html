@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Rexburg: a student guide to food, hikes, and fun in and around Rexburg, Idaho.">
+  <meta name="author" content="Anand Francis">
+  <title>Home | Explore Rexburg</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-link"><img src="images/logo.svg" alt="Explore Rexburg home" width="180" height="50"></a>
+    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="food.html">Food</a>
+      <a href="outdoors.html">Outdoors</a>
+      <a href="activities.html">Things to Do</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <img class="hero" src="images/rexburg-downtown-small.jpg" alt="Downtown Rexburg storefronts in 2007" width="1200" height="400">
+
+    <section class="intro">
+      <h1>Explore food, hikes, and fun in Rexburg</h1>
+      <p>New to Rexburg? Not sure what to do this weekend? Pick a category or let the site choose for you.</p>
+      <button id="surprise">Surprise me!</button>
+      <div id="randomPick" class="random-pick" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="categoriesTitle">
+      <h2 id="categoriesTitle">Explore by category</h2>
+      <div class="category-grid">
+        <a class="category" href="food.html">
+          <img src="images/rice-bowl-small.jpg" alt="" width="400" height="250" loading="lazy">
+          <span>Food</span>
+        </a>
+        <a class="category" href="outdoors.html">
+          <img src="images/menan-butte.jpg" alt="" width="400" height="250" loading="lazy">
+          <span>Outdoors</span>
+        </a>
+        <a class="category" href="activities.html">
+          <img src="images/carousel-small.jpg" alt="" width="400" height="250" loading="lazy">
+          <span>Things to Do</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Anand Francis · WDD 131 · BYU-Idaho</p>
+  </footer>
+
+  
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

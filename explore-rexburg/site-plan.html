@@ -45,14 +45,14 @@
         <li><strong>Detail modal:</strong> A “View details” button opens a dialog with a larger photo and more information. Esc or the close button closes it.</li>
         <li><strong>Responsive menu:</strong> A hamburger button opens and closes the navigation on small screens.</li>
         <li><strong>Suggestion form:</strong> The About page has a form with HTML validation. JavaScript shows a thank-you message with the submitted place name.</li>
-        <li><strong>Footer dates:</strong> JavaScript inserts the current year and the last-modified date.</li>
+        <li><strong>Footer dates:</strong> JavaScript inserts the current year.</li>
       </ul>
 
       <p>Stretch goals, using local storage:</p>
       <ul>
         <li><strong>Favorites:</strong> A heart button on each card saves the place to a favorites list. The list survives a page refresh. A “Show favorites only” toggle filters to saved places.</li>
-        <li><strong>Saved suggestions:</strong> Places submitted through the suggestion form are stored and shown in a “Community picks” section.</li>
-        <li><strong>“Use my location”:</strong> The browser’s Geolocation API measures distance from the user instead of from campus. If the user declines, the campus distance stays in use.</li>
+        <li><strong>Saved suggestions:</strong> Places submitted through the suggestion form are stored and shown in a “Your saved suggestions” section. They are not sent.</li>
+        <li><strong>“Use my location” - deferred:</strong> The browser’s Geolocation API measures distance from the user instead of from campus. If the user declines, the campus distance stays in use.</li>
       </ul>
     </section>
 
@@ -86,7 +86,7 @@
 
       <h3>Hero Image</h3>
       <img class="hero" src="images/hero.svg" alt="Illustration of mountains at sunset above a small valley town" width="1200" height="400">
-      <p>The final site will replace this illustration with my own photos of Rexburg and nearby trails. Every image will be compressed to WebP and use lazy loading.</p>
+      <p>The final site uses credited photographs, including illustrative photos where venue images were unavailable. The home hero and large category photos are resized and compressed.</p>
     </section>
 
     <hr>
@@ -226,10 +226,10 @@
 
       <h3>8. Suggestion form (About page)</h3>
       <ol>
-        <li>Use required fields, an email type, and a minimum length for the description.</li>
+        <li>Use required fields and a minimum length for the description.</li>
         <li>Listen for the submit event.</li>
         <li>If the browser reports the form as valid, stop the default submit.</li>
-        <li>Show “Thanks! We will review [place name].”</li>
+        <li>Save the suggestion in this browser and show a confirmation.</li>
         <li>Reset the form.</li>
       </ol>
 
@@ -237,7 +237,6 @@
       <ol>
         <li>Get the current year with a new Date.</li>
         <li>Put the year in the copyright span.</li>
-        <li>Put document.lastModified in the last-modified span.</li>
       </ol>
 
       <h3>10. Stretch: favorites with local storage</h3>
@@ -257,7 +256,7 @@
         <li>If the key is missing, create it with an empty list.</li>
         <li>After a valid form submit, build a place object from the form values.</li>
         <li>Add it to the list and save the list to local storage.</li>
-        <li>Render the list in the “Community picks” section.</li>
+        <li>Render the list in the “Your saved suggestions” section.</li>
       </ol>
     </section>
 
