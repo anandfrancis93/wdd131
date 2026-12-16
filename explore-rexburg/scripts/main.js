@@ -1,5 +1,24 @@
 import { places } from "./places.js";
-// main.js
+const foodPrices = {11: [1, 38], 12: [3.49, 24.99], 14: [3.5, 45], 16: [19.99, 44.99], 17: [1.95, 90], 18: [2.99, 24.99], 19: [0.27, 7.61], 20: [0.24, 17.99], 31: [3.75, 9.5]};
+const foodPriceNotes = {
+11: "Square pickup: glazed ring $1 (sale) to 13 cinnamon rolls $38.",
+12: "Cash App menu: fried pickles or green beans $3.49 to ribs rack $24.99+.",
+14: "Uber Eats delivery: cookie $3.50 to box of 12 $45.",
+16: "DoorDash delivery packages only: 2 cones $19.99 to Experience Box $44.99.",
+17: "Official menu examples: naan $1.95 to catering $90.",
+18: "Pickup and all-day menu examples: soda $2.99 to steak $24.99.",
+19: "DoorDash examples: water cup $0.27 to espresso beans $7.61.",
+20: "Online menu examples: extra sauce $0.24 to Wipe Out $17.99+.",
+31: "Official menu: junior Italian ice $3.75 to large custard $9.50."
+};
+places.forEach((place) => {
+  if (place.category === "food") {
+    const prices = foodPrices[place.id];
+    place.level = prices ? `Observed $${prices[0].toFixed(2)}–$${prices[1].toFixed(2)}` : "check menu";
+    if (prices) place.description += " Price examples (Dec 2026): " + foodPriceNotes[place.id];
+    }
+    });
+  // main.js
 // One script for every page. Each part checks if its elements exist first.
 
 // ---------- Footer year (every page) ----------
@@ -76,10 +95,10 @@ function fillTypeOptions() {
   types.forEach((type) => {
     typeSelect.innerHTML += `<option value="${type}">${type.charAt(0).toUpperCase() + type.slice(1)}</option>`;
   });
-  const levels = [];
-  const seasons = ["spring", "summer", "fall", "winter", "all year", "check hours", "check conditions"];
+  const levels = pageCategory === "food" ? ["under $5", "$5–$10", "$10–$15", "$15 and above"] : [];
+  const seasons = ["spring", "summer", "fall", "winter", "all year", "seasonal", "check hours", "check conditions"];
   categoryPlaces.forEach((place) => {
-    if (!levels.includes(place.level)) levels.push(place.level);
+    if (pageCategory !== "food" && !levels.includes(place.level)) levels.push(place.level);
   });
   levels.forEach((level) => {
     document.querySelector("#levelFilter").innerHTML += `<option value="${level}">${level.charAt(0).toUpperCase() + level.slice(1)}</option>`;
@@ -87,6 +106,15 @@ function fillTypeOptions() {
   seasons.forEach((season) => {
     if (categoryPlaces.filter((place) => matchesSeason(place, season)).length > 0) document.querySelector("#seasonFilter").innerHTML += `<option value="${season}">${season.charAt(0).toUpperCase() + season.slice(1)}</option>`;
   });
+}
+function matchesPrice(place, level) {
+  const prices = foodPrices[place.id];
+  if (level === "check menu") return !prices;
+  if (!prices) return false;
+  if (level === "under $5") return prices[0] < 5;
+  if (level === "$5–$10") return prices[0] < 10 && prices[1] >= 5;
+  if (level === "$10–$15") return prices[0] < 15 && prices[1] >= 10;
+  return prices[1] >= 15;
 }
 
 function updateList() {
@@ -98,7 +126,7 @@ function updateList() {
     list = list.filter((place) => place.type === chosenType);
   }
   const level = document.querySelector("#levelFilter").value;
-  if (level !== "all") list = list.filter((place) => place.level === level);
+  if (level !== "all") list = list.filter((place) => pageCategory === "food" ? matchesPrice(place, level) : place.level === level);
   const season = document.querySelector("#seasonFilter").value;
   if (season !== "all") list = list.filter((place) => matchesSeason(place, season));
 
@@ -184,7 +212,7 @@ if (modal) {
     const place = places.find((item) => item.id === id);
     const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place.id === 2 ? "Webster Dam, Madison County, ID" : place.name + (place.miles <= 10 ? ", Rexburg, ID" : place.id === 5 ? "" : ", Idaho"));
     const menuUrl = foodMenuLinks[place.id];
-    const levelDetail = menuUrl ? '<a href="' + menuUrl + '" target="_blank" rel="noopener noreferrer">Check menu' + ([14, 19].includes(place.id) ? ' (DoorDash)' : '') + '</a>' : place.level.charAt(0).toUpperCase() + place.level.slice(1);
+    const levelDetail = [13, 15].includes(place.id) ? "Walk in" : menuUrl ? '<a href="' + menuUrl + '" target="_blank" rel="noopener noreferrer">Check menu' + ([14, 19].includes(place.id) ? ' (DoorDash)' : '') + '</a>' : place.level.charAt(0).toUpperCase() + place.level.slice(1);
     const hoursUrl = place.id === 13 ? "https://www.byui.edu/food-services" : mapUrl;
     const seasonDetail = menuUrl ? '<a href="' + hoursUrl + '" target="_blank" rel="noopener noreferrer">Check hours</a>' : place.season.charAt(0).toUpperCase() + place.season.slice(1);
 
@@ -201,6 +229,20 @@ if (modal) {
     modal.querySelector(".close-btn").addEventListener("click", () => {
       modal.close();
     });
+  });
+  // Keep keyboard focus inside the open dialog.
+  modal.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const focusable = modal.querySelectorAll('button:not([disabled]), a[href]');
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 
   // Put focus back on the button that opened the modal (Esc also closes it)
@@ -248,7 +290,7 @@ if (form) {
     const count = Number(localStorage.getItem("rexburg-suggestion-count")) + 1;
     localStorage.setItem("rexburg-suggestion-" + count, placeName + " (" + category + "): " + why);
     localStorage.setItem("rexburg-suggestion-count", count);
-    formMessage.textContent = "Thanks! " + placeName + " was saved in this browser.";
+    formMessage.textContent = "✓ Thanks! " + placeName + " was saved in this browser.";
     form.reset();
     showSuggestions();
   });
