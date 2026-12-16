@@ -98,6 +98,7 @@ main {
   width: 100%;
   aspect-ratio: 3 / 1;
   object-fit: cover;
+  object-position: center 65%;
   margin-top: 1rem;
   border-radius: 8px;
 }
@@ -212,6 +213,46 @@ textarea {
   border-radius: 4px;
 }
 
+input[type="range"] {
+  padding: 0;
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #087dff var(--range-progress, 100%), #d4d4d4 var(--range-progress, 100%));
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #087dff;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #087dff var(--range-progress, 100%), #d4d4d4 var(--range-progress, 100%));
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #087dff;
+}
+
+
 select {
   appearance: none;
   min-width: 10rem;
@@ -241,18 +282,26 @@ select {
   border-radius: 8px;
   overflow: hidden;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.card img[src*="-logo."], .card img[src$="blisters-bbq.png"] { object-fit: contain; background: #fff; }
+.card img[src$="crispy-cones-rexburg-storefront.webp"] { object-fit: contain; background: #fff; }
 .photo-note { position: absolute; top: 0; left: 0; margin: 0; padding: 0.3rem 0.5rem; background: rgba(255, 255, 255, 0.92); color: #222; font-size: 0.75rem; }
 
 .card-body {
   padding: 0 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  margin-top: auto;
 }
 
 .card h2 {
@@ -281,7 +330,9 @@ dialog::backdrop {
 }
 
 .close-btn {
-  float: right;
+  display: block;
+  margin-left: auto;
+  margin-bottom: 0.75rem;
   min-width: 44px;
 }
 

@@ -28,7 +28,7 @@ function cardTemplate(place) {
   return `
     <article class="card">
       <img src="${place.image}" alt="${place.alt}" width="400" height="250" loading="lazy">
-      ${place.description.toLowerCase().includes("illustrative") ? '<p class="photo-note">Illustrative photo</p>' : place.description.includes("not the park") ? '<p class="photo-note">Teton River in Driggs</p>' : place.description.includes("its namesake") ? '<p class="photo-note">Portrait of namesake</p>' : place.description.includes("dam failure in 1976") ? '<p class="photo-note">Teton Dam failure, 1976</p>' : ""}
+      ${place.description.toLowerCase().includes("illustrative") ? '<p class="photo-note">Illustrative photo</p>' : place.description.includes("not the park") ? '<p class="photo-note">Teton River in Driggs</p>'  : place.description.includes("dam failure in 1976") ? '<p class="photo-note">Teton Dam failure, 1976</p>' : ""}
       <div class="card-body">
         <h2>${place.name}</h2>
         <p class="tags">${place.type} · ${place.level}</p>
@@ -74,7 +74,7 @@ function fillTypeOptions() {
     }
   });
   types.forEach((type) => {
-    typeSelect.innerHTML += `<option value="${type}">${type}</option>`;
+    typeSelect.innerHTML += `<option value="${type}">${type.charAt(0).toUpperCase() + type.slice(1)}</option>`;
   });
   const levels = [];
   const seasons = ["spring", "summer", "fall", "winter", "all year", "check hours", "check conditions"];
@@ -82,10 +82,10 @@ function fillTypeOptions() {
     if (!levels.includes(place.level)) levels.push(place.level);
   });
   levels.forEach((level) => {
-    document.querySelector("#levelFilter").innerHTML += `<option value="${level}">${level}</option>`;
+    document.querySelector("#levelFilter").innerHTML += `<option value="${level}">${level.charAt(0).toUpperCase() + level.slice(1)}</option>`;
   });
   seasons.forEach((season) => {
-    if (categoryPlaces.filter((place) => matchesSeason(place, season)).length > 0) document.querySelector("#seasonFilter").innerHTML += `<option value="${season}">${season}</option>`;
+    if (categoryPlaces.filter((place) => matchesSeason(place, season)).length > 0) document.querySelector("#seasonFilter").innerHTML += `<option value="${season}">${season.charAt(0).toUpperCase() + season.slice(1)}</option>`;
   });
 }
 
@@ -124,6 +124,7 @@ function updateList() {
   if (sortSelect.value === "closest") list.sort((a, b) => a.miles - b.miles);
   const distance = document.querySelector("#distance");
   document.querySelector("#distanceValue").textContent = distance.value;
+  distance.style.setProperty("--range-progress", `${((distance.value - distance.min) / (distance.max - distance.min)) * 100}%`);
   list = list.filter((place) => place.miles <= Number(distance.value));
   if (document.querySelector("#favoritesOnly").checked) list = list.filter((place) => favorites.includes(place.id));
 
@@ -160,24 +161,41 @@ if (cardContainer) {
 // ---------- Detail modal (category pages) ----------
 const modal = document.querySelector("#placeModal");
 let lastButton = null;
+const foodMenuLinks = {
+  11: "https://bakersdozenif.square.site/?location=LB3PSDCP21D4B",
+  12: "https://blistersbbq.com/menu",
+  13: "https://www.byui.edu/food-services/food-venues",
+  14: "https://www.doordash.com/store/the-cookie-cottage-rexburg-38047815/",
+  15: "https://creamydaze.com/menu-creamy-daze",
+  16: "https://crispycones.com/menu",
+  17: "https://www.currypizzaonline.com/menus/rexburg-main",
+  18: "https://order.chownow.com/order/29836/locations/44133",
+  19: "https://www.doordash.com/store/junes-place-rexburg-31171264/",
+  20: "https://www.kainoasrexburg.com/order",
 
-if (modal && cardContainer) {
-  cardContainer.addEventListener("click", (event) => {
+};
+if (modal) {
+  document.addEventListener("click", (event) => {
     if (!event.target.classList.contains("details-btn")) {
       return;
     }
     lastButton = event.target;
     const id = Number(event.target.dataset.id);
     const place = places.find((item) => item.id === id);
+    const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place.id === 2 ? "Webster Dam, Madison County, ID" : place.name + (place.miles <= 10 ? ", Rexburg, ID" : place.id === 5 ? "" : ", Idaho"));
+    const menuUrl = foodMenuLinks[place.id];
+    const levelDetail = menuUrl ? '<a href="' + menuUrl + '" target="_blank" rel="noopener noreferrer">Check menu' + ([14, 19].includes(place.id) ? ' (DoorDash)' : '') + '</a>' : place.level.charAt(0).toUpperCase() + place.level.slice(1);
+    const hoursUrl = place.id === 13 ? "https://www.byui.edu/food-services" : mapUrl;
+    const seasonDetail = menuUrl ? '<a href="' + hoursUrl + '" target="_blank" rel="noopener noreferrer">Check hours</a>' : place.season.charAt(0).toUpperCase() + place.season.slice(1);
 
     modal.innerHTML = `
       <button class="close-btn" aria-label="Close details">✕</button>
       <img src="${place.image}" alt="${place.alt}" width="400" height="250">
       <h2>${place.name}</h2>
-      <p><strong>Type:</strong> ${place.type}</p>
-      <p><strong>Level / price:</strong> ${place.level}</p>
-      <p><strong>Best season:</strong> ${place.season}</p>
-      <p>${place.description}</p>`;
+      <p><strong>Type:</strong> ${place.type.charAt(0).toUpperCase() + place.type.slice(1)}</p>
+      <p><strong>${menuUrl ? "Menu / price" : "Level / price"}:</strong> ${levelDetail}</p>
+      <p><strong>${menuUrl ? "Hours" : "Best season"}:</strong> ${seasonDetail}</p>
+      <p>${place.description}</p><p><a href="${mapUrl}" target="_blank" rel="noopener noreferrer">View on Google Maps</a></p>`;
     modal.showModal();
 
     modal.querySelector(".close-btn").addEventListener("click", () => {
@@ -203,7 +221,7 @@ if (surpriseButton && randomPick) {
     const place = places[index];
     randomPick.innerHTML = `
       <h3>Try this: ${place.name}</h3>
-      <p>${place.description}</p>`;
+      <p>${place.description}</p><button class="details-btn" data-id="${place.id}">View details</button>`;
   });
 }
 
