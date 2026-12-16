@@ -14,7 +14,7 @@ const foodPriceNotes = {
 places.forEach((place) => {
   if (place.category === "food") {
     const prices = foodPrices[place.id];
-    place.level = prices ? `Observed $${prices[0].toFixed(2)}–$${prices[1].toFixed(2)}` : "check menu";
+    place.level = prices ? `$${prices[0].toFixed(2)}–$${prices[1].toFixed(2)}` : "check menu";
     if (prices) place.description += " Price examples (Dec 2026): " + foodPriceNotes[place.id];
     }
     });
@@ -50,7 +50,7 @@ function cardTemplate(place) {
       ${place.description.toLowerCase().includes("illustrative") ? '<p class="photo-note">Illustrative photo</p>' : place.description.includes("not the park") ? '<p class="photo-note">Teton River in Driggs</p>'  : place.description.includes("dam failure in 1976") ? '<p class="photo-note">Teton Dam failure, 1976</p>' : ""}
       <div class="card-body">
         <h2>${place.name}</h2>
-        <p class="tags">${place.type} · ${place.level}</p>
+        <p class="tags">${place.type}${place.category === "food" ? "<br>" : " · "}${place.level}</p>
         <div class="card-actions">
           <button class="details-btn" data-id="${place.id}">View details</button>
           <button type="button" class="favorite-btn" data-id="${place.id}" aria-label="Favorite ${place.name}" aria-pressed="${favorites.includes(place.id)}">${favorites.includes(place.id) ? "♥ Favorited" : "♡ Favorite"}</button>
