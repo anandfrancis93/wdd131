@@ -104,7 +104,7 @@ function fillTypeOptions() {
     document.querySelector("#levelFilter").innerHTML += `<option value="${level}">${level.charAt(0).toUpperCase() + level.slice(1)}</option>`;
   });
   seasons.forEach((season) => {
-    if (categoryPlaces.filter((place) => matchesSeason(place, season)).length > 0) document.querySelector("#seasonFilter").innerHTML += `<option value="${season}">${season.charAt(0).toUpperCase() + season.slice(1)}</option>`;
+    if (categoryPlaces.filter((place) => matchesSeason(place, season)).length > 0) document.querySelector("#seasonFilter").innerHTML += `<option value="${season}">${pageCategory === "food" && season === "check hours" ? "Non-seasonal" : season.charAt(0).toUpperCase() + season.slice(1)}</option>`;
   });
 }
 function matchesPrice(place, level) {
@@ -202,6 +202,20 @@ const foodMenuLinks = {
   20: "https://www.kainoasrexburg.com/order",
 
 };
+// Hours checked Dec 2026: Google Maps, except Crossroads (BYU-Idaho Food Services).
+const foodHours = {
+  11: "Tue 7 a.m.-noon; Wed 7 a.m.-8 p.m.; Thu-Sat 7 a.m.-3 p.m.; Sun-Mon closed.",
+  12: "Mon-Thu 11 a.m.-8 p.m.; Fri-Sat 11 a.m.-9 p.m.; Sun closed.",
+  13: "Mon-Fri 8:30 a.m.-6 p.m.; closed Tue 11 a.m.-noon for devotional.",
+  14: "Mon-Fri 10 a.m.-7 p.m.; Sat 10 a.m.-4 p.m.; Sun closed.",
+  15: "Mon-Sat noon-11 p.m.; Sun closed.",
+  16: "Mon-Thu noon-10 p.m.; Fri-Sat noon-midnight; Sun closed.",
+  17: "Mon-Sat 10:45 a.m.-10 p.m.; Sun closed.",
+  18: "Mon-Thu 11 a.m.-9 p.m.; Fri 11 a.m.-10 p.m.; Sat 8 a.m.-10 p.m.; Sun 8 a.m.-9 p.m.",
+  19: "Mon-Fri 6:30 a.m.-5 p.m.; Sat 7 a.m.-5 p.m.; Sun 8 a.m.-4 p.m.",
+  20: "Mon-Sat 10:30 a.m.-9 p.m.; Sun closed.",
+  31: "Seasonal; listed temporarily closed.",
+};
 if (modal) {
   document.addEventListener("click", (event) => {
     if (!event.target.classList.contains("details-btn")) {
@@ -210,20 +224,22 @@ if (modal) {
     lastButton = event.target;
     const id = Number(event.target.dataset.id);
     const place = places.find((item) => item.id === id);
-    const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place.id === 2 ? "Webster Dam, Madison County, ID" : place.name + (place.miles <= 10 ? ", Rexburg, ID" : place.id === 5 ? "" : ", Idaho"));
+    const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place.id === 2 ? "Webster Dam, Madison County, ID" : place.id === 6 ? "Teton Flood Museum, Rexburg, ID" : place.name + (place.miles <= 10 ? ", Rexburg, ID" : place.id === 5 ? "" : ", Idaho"));
     const menuUrl = foodMenuLinks[place.id];
-    const levelDetail = [13, 15].includes(place.id) ? "Walk in" : menuUrl ? '<a href="' + menuUrl + '" target="_blank" rel="noopener noreferrer">Check menu' + ([14, 19].includes(place.id) ? ' (DoorDash)' : '') + '</a>' : place.level.charAt(0).toUpperCase() + place.level.slice(1);
-    const hoursUrl = place.id === 13 ? "https://www.byui.edu/food-services" : mapUrl;
-    const seasonDetail = menuUrl ? '<a href="' + hoursUrl + '" target="_blank" rel="noopener noreferrer">Check hours</a>' : place.season.charAt(0).toUpperCase() + place.season.slice(1);
+    const levelDetail = place.access ? place.access : place.priceDetail ? place.priceDetail : [[15]].includes(place.id) ? "See menu in store" : menuUrl ? '<a href="' + menuUrl + '" target="_blank" rel="noopener noreferrer">Check menu' + ([14, 19].includes(place.id) ? ' (DoorDash)' : '') + '</a>' : place.level.charAt(0).toUpperCase() + place.level.slice(1);
+    const hoursUrl = place.id === 13 ? "https://www.byui.edu/food-services" : place.id === 14 ? "https://www.google.com/maps/search/?api=1&query=The+Cookie+Cottage+1130+University+Blvd+Rexburg+ID" : mapUrl;
+    const seasonDetail = place.seasonDetail ? place.seasonDetail : foodHours[place.id] ? '<br>' + foodHours[place.id].split('; ').join('<br>') + '<br><a href="' + hoursUrl + '" target="_blank" rel="noopener noreferrer">Current hours</a>' : menuUrl ? '<a href="' + hoursUrl + '" target="_blank" rel="noopener noreferrer">Check hours</a>' : place.season.charAt(0).toUpperCase() + place.season.slice(1);
 
     modal.innerHTML = `
       <button class="close-btn" aria-label="Close details">✕</button>
       <img src="${place.image}" alt="${place.alt}" width="400" height="250">
       <h2>${place.name}</h2>
       <p><strong>Type:</strong> ${place.type.charAt(0).toUpperCase() + place.type.slice(1)}</p>
-      <p><strong>${menuUrl ? "Menu / price" : "Level / price"}:</strong> ${levelDetail}</p>
-      <p><strong>${menuUrl ? "Hours" : "Best season"}:</strong> ${seasonDetail}</p>
-      <p>${place.description}</p><p><a href="${mapUrl}" target="_blank" rel="noopener noreferrer">View on Google Maps</a></p>`;
+      <p><strong>${place.category === "outdoors" ? (place.type === "hike" ? "Difficulty" : "Access") : place.priceDetail ? "Price" : menuUrl ? "Menu" : "Level / price"}:</strong> ${levelDetail}</p>
+      ${place.dayUseFee ? '<p><strong>' + (place.feeLabel || 'Day-use fee') + ':</strong> ' + (place.feeUrl ? '<a href="' + place.feeUrl + '" target="_blank" rel="noopener noreferrer">' + place.dayUseFee + '</a>' : place.dayUseFee) + '</p>' : ''}
+      ${place.otherAccessUrl ? '<p><strong>Other access:</strong> <a href="' + place.otherAccessUrl + '" target="_blank" rel="noopener noreferrer">Check BLM</a></p>' : ''}
+      <p><strong>${place.seasonDetail ? "Season" : foodHours[place.id] ? "Hours" : menuUrl ? "Hours" : "Best season"}:</strong> ${seasonDetail}</p>
+      ${pageCategory === "food" ? "" : "<p>" + place.description + "</p>"}${place.officialUrl ? '<p><a href="' + place.officialUrl + '" target="_blank" rel="noopener noreferrer">Official prices and hours</a></p>' : ''}${place.seasonUrl ? '<p><a href="' + place.seasonUrl + '" target="_blank" rel="noopener noreferrer">Official season dates</a></p>' : ''}<p><strong>Location:</strong> <a href="${mapUrl}" target="_blank" rel="noopener noreferrer">Google Maps</a></p>`;
     modal.showModal();
 
     modal.querySelector(".close-btn").addEventListener("click", () => {
@@ -244,6 +260,7 @@ if (modal) {
       first.focus();
     }
   });
+  modal.addEventListener("click", (event) => { if (event.target !== modal) return; const rect = modal.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close(); });
 
   // Put focus back on the button that opened the modal (Esc also closes it)
   modal.addEventListener("close", () => {
